@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="shortcut icon"
+      href="/images/markdown-images/favicon.svg"
+      type="image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
+    <script src="/src/components/pages/script/lazyloading.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="/images/products/Smartphones/Samsung Galaxy/Galaxy A55 5G/samsung-galaxy-a55.css" />
+    <link rel="stylesheet" href="/src/components/pages/main/all-styles.css" />
+    <link rel="stylesheet" href="/src/components/pages/main/style.css" />
+    <link rel="stylesheet" href="/src/components/pages/main/cart.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="src/components/pages/main/dark-theme.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="src/components/pages/main/product-dark-theme.css" />
+    <script src="/src/components/pages/index/mainJs.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="header_" id="header" data-header header></header>
+      <div class="side__cart" id="side__cart" aria-hidden="true"></div>
+      <section class="side__menu" id="side__menu" aria-hidden="true"></section>
+      <div class="search" id="search" aria-hidden="true"></div>
+      <div class="dddd">
+        <section class="cart__container">
+          <div class="bread__crumbs">
+            <ul class="bread__crumbs__cover">
+              <li class="bread__crumbs__item__holder">
+                <a href="/index.html">Home</a>
+              </li>
+              <span>></span>
+              <li class="bread__crumbs__item__holder">
+                <p>shopping cart</p>
+              </li>
+            </ul>
+          </div>
+          <main class="cart__cover">
+            <div class="cart__c__cover">
+              <div class="cart__c__l">
+                <span class="cart_details">
+                  <p>Product Information</p>
+                  <p></p>
+                </span>
+                <div class="select_all_main">
+                  <span>
+                    <div class="selectAllCheckBoxDiv">
+                      <input
+                        type="checkbox"
+                        name="select all"
+                        id="select_all_box" />
+                      <label for="select_all_box">Select All</label>
+                    </div>
+                  </span>
+                  <span>
+                    <div class="editCartIconDiv">
+                      <div class="editCartIconDiv01">
+                        <svg viewBox="0 0 24 24" fill="none"><path
+                            d="M21.2799 6.40005L11.7399 15.94C10.7899 16.89 7.96987 17.33 7.33987 16.7C6.70987 16.07 7.13987 13.25 8.08987 12.3L17.6399 2.75002C17.8754 2.49308 18.1605 2.28654 18.4781 2.14284C18.7956 1.99914 19.139 1.92124 19.4875 1.9139C19.8359 1.90657 20.1823 1.96991 20.5056 2.10012C20.8289 2.23033 21.1225 2.42473 21.3686 2.67153C21.6147 2.91833 21.8083 3.21243 21.9376 3.53609C22.0669 3.85976 22.1294 4.20626 22.1211 4.55471C22.1128 4.90316 22.0339 5.24635 21.8894 5.5635C21.7448 5.88065 21.5375 6.16524 21.2799 6.40005V6.40005Z"
+                            stroke="#000000" stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                          <path
+                            d="M11 4H6C4.93913 4 3.92178 4.42142 3.17163 5.17157C2.42149 5.92172 2 6.93913 2 8V18C2 19.0609 2.42149 20.0783 3.17163 20.8284C3.92178 21.5786 4.93913 22 6 22H17C19.21 22 20 20.2 20 18V13"
+                            stroke="#000000" stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path></svg>
+                        <div>Edit</div>
+                      </div>
+                      <div class="editCartIconDiv02" style="display: none;">
+                        <svg viewBox="0 -0.5 21 21"
+                          fill="#000000"><g stroke="none"
+                            stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g
+                              transform="translate(-179.000000, -400.000000)"
+                              fill="#555"> <g
+                                transform="translate(56.000000, 160.000000)">
+                                <path
+                                  d="M141.9,243 C141.9,242.448 141.4296,242 140.85,242 L126.15,242 C125.5704,242 125.1,242.448 125.1,243 L125.1,257 C125.1,257.552 125.5704,258 126.15,258 L140.85,258 C141.4296,258 141.9,257.552 141.9,257 L141.9,243 Z M144,242 L144,258 C144,259.105 143.06025,260 141.9,260 L125.1,260 C123.93975,260 123,259.105 123,258 L123,242 C123,240.895 123.93975,240 125.1,240 L141.9,240 C143.06025,240 144,240.895 144,242 L144,242 Z M137.72205,247.015 C138.1326,247.405 138.1326,248.039 137.72205,248.429 L133.63965,252.317 C133.0233,252.903 132.0258,252.903 131.40945,252.317 L129.5541,250.55 C129.1446,250.16 129.1446,249.527 129.5541,249.136 C129.96465,248.746 130.6293,248.746 131.0388,249.136 L131.7801,249.842 C132.19065,250.233 132.8574,250.233 133.269,249.842 L136.23735,247.015 C136.64685,246.624 137.31255,246.624 137.72205,247.015 L137.72205,247.015 Z"></path>
+                              </g> </g> </g>
+                        </svg>
+                        <div>Done</div>
+                      </div>
+                    </div>
+                  </span>
+                </div>
+                <div class="cart__main"></div>
+                <div class="cart__totals">
+                  <article>
+                    <span class="cart__sub__total"><p>Subtotal:</p>
+                      <div><h5>Ksh: 99,999</h5></div>
+                    </span>
+                    <span>
+                      <button>Proceed to checkout</button>
+                    </span>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </main>
+        </section>
+
+        <!-- Might Like Slider -->
+        <article class="might__like__slider">
+          <h2>Fulfilled by Cictehro</h2>
+          <div class="slider-container">
+            <button
+              id="prev-btn-might"
+              class="slider-bt prev"
+              aria-label="previous">
+              &lt;
+            </button>
+            <div class="sis__main">
+              <ol class="slider-list">
+                <li>
+                  <a href="/products/tecno/tecno_phantom_v_fold_2.html">
+                    <img
+                      src="/images/products/Smartphones/tecno/tecno phantom v fold 2/Tecno-Phantom-V-Fold-2-a.jpg"
+                      alt />
+                    <span class="sis_img_text">Tecno Phantom V Fold 2</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/google_pixel/google_pixel_9.html">
+                    <img
+                      src="/images/products/Smartphones/Google/google pixel 9/Google-Pixel-9-5G.jpg"
+                      alt />
+                    <span class="sis_img_text">Google Pixel 9</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/infinix/infinix_hot_50i_4g.html">
+                    <img
+                      src="/images/products/Smartphones/infinix/Infinix Hot 50i/Infinix-Hot-50i-4G-B.jpg"
+                      alt />
+                    <span class="sis_img_text">Infinix Hot 50i</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/samsung/samsung_galaxy_s24_ultra_5g.html">
+                    <img
+                      src="/images/products/Smartphones/Samsung Galaxy/galaxy s24 ultra/Samsung-Galaxy-S24-Ultra.jpg"
+                      alt />
+                    <span class="sis_img_text">Samsung Galaxy S24 Ultra</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/google_pixel/google_pixel_7_pro.html">
+                    <img
+                      src="/images/products/Smartphones/Google/google pixel 7 pro/Google-Pixel-7-Pro-b.jpg"
+                      alt />
+                    <span class="sis_img_text">Google Pixel 7 Pro</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/apple/apple_iphone_16.html">
+                    <img
+                      src="/images/products/Smartphones/Apple iPhones/iphone 16/Apple-iPhone-16-b.jpg"
+                      alt />
+                    <span class="sis_img_text">Apple iPhone 16</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/apple/apple_iphone_15.html">
+                    <img
+                      src="/images/products/Smartphones/Apple iPhones/iphone 15/iPhone-15-bb.jpg"
+                      alt />
+                    <span class="sis_img_text">Apple iPhone 15</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/tecno/tecno_camon_30s_pro.html">
+                    <img
+                      src="/images/products/Smartphones/tecno/camon 30s pro/Tecno-Camon-30S-Pro-a.jpg"
+                      alt />
+                    <span class="sis_img_text">Tecno Camon 30S Pro</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/products/apple/apple_iphone_15_plus.html">
+                    <img
+                      src="/images/products/Smartphones/Apple iPhones/iphone 15 plus/iPhone-15-Plus-d.jpg"
+                      alt="Apple iPhone 15 Plus" />
+                    <span class="sis_img_text">Apple iPhone 15 Plus</span>
+                  </a>
+                </li>
+                <!-- Repeat similar structure for each product -->
+              </ol>
+            </div>
+            <button
+              id="next-btn-might"
+              class="slider-bt next"
+              aria-label="next">
+              &gt;
+            </button>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="footer" id="footer"></footer>
+    <button
+      id="backTopBtn"
+      class="back-top-btn"
+      aria-label="Back to top"></button>
+    <div id="added_to_cart_toast" class="added_to_cart_toast"></div>
+    <!-- ===================================================== -->
+
+    <script defer>
+      document.addEventListener("DOMContentLoaded", function () {
+        const RETRY_INTERVAL = 100;
+        const RETRY_TIMEOUT = 10000;
+
+        function disableCartIcon() {
+          const header = document.getElementById("header");
+
+          if (!header) {
+            console.log("Header not found yet, retrying...");
+            return false;
+          } else {
+            console.log("Oh Yeah Header found.");
+          }
+
+          const cartSvg = header.querySelector(".cart__svg");
+
+          if (cartSvg) {
+            cartSvg.innerHTML = "";
+            cartSvg.style.display = "none !important";
+            console.log("Cart icon disabled successfully.");
+            return true;
+          } else if (!cartSvg) {
+            console.warn("Cart icon (.cart__svg) not found in the header.");
+            return true;
+          }
+        }
+
+        function retryDisableCartIcon() {
+          const startTime = Date.now();
+
+          const interval = setInterval(() => {
+            if (disableCartIcon() || Date.now() - startTime > RETRY_TIMEOUT) {
+              clearInterval(interval);
+              if (Date.now() - startTime > RETRY_TIMEOUT) {
+                console.error(
+                  "Failed to disable cart icon within the timeout."
+                );
+              }
+            }
+          }, RETRY_INTERVAL);
+        }
+
+        const observer = new MutationObserver((mutations, observerInstance) => {
+          const header = document.querySelector(".header");
+          if (header) {
+            console.log("Header loaded via MutationObserver.");
+            disableCartIcon();
+            observerInstance.disconnect();
+          }
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        retryDisableCartIcon();
+      });
+    </script>
+
+    <!-- ============================================================ -->
+    <script src="/src/components/pages/script/shoppingCart.Html.js"></script>
+    <script src="/src/components/pages/index/addToCart.js"></script>
+    <script src="/src/components/pages/index/phones-html.js" defer></script>
+    <script
+      src="/src/components/pages/index/might_like_slider.js"
+      defer></script>
+    <script
+      src="/src/components/pages/script/mega-menu-dropdown.js"
+      defer></script>
+    <script
+      src="/src/components/pages/script/cartFunctionality.js"
+      defer></script>
+    <script src="/src/components/pages/index/addToCart.js" defer></script>
+    <script src="/src/components/pages/script/autocomplete.js" defer></script>
+    <script src="/src/components/pages/script/sticky-header.js" defer></script>
+    <script src="/src/components/pages/script/sign-in.js" defer></script>
+    <script src="/src/components/pages/script/search__main.js" defer></script>
+    <script
+      src="/src/components/pages/script/nav-item__user-circle.js"
+      defer></script>
+    <script
+      src="/src/components/pages/script/side__menu__close.js"
+      defer></script>
+    <script
+      src="/src/components/pages/script/side__cart__show.js"
+      defer></script>
+    <!-- ================================================================= -->
+  </body>
+</html>
