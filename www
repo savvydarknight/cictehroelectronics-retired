@@ -1,0 +1,234 @@
+INSERT INTO users (
+    id, email, password_hash, first_name, last_name,
+    shipping_address, billing_address, phone,
+    created_at, updated_at, is_admin, admin_role
+) VALUES
+    (
+        'admin_201',
+        'admin1@example.com',
+        '$2a$12$9A8wBM7KRz5J9Xq9Z5JkE.FnX2V1Yb5W5cR9Sd3XvY6G1H2J3K4L5M',
+        'Sarah',
+        'Johnson',
+        '',
+        '789 Admin Lane, Data Center 1, San Francisco, CA 94107',
+        '+14155550123',
+        CAST(unixepoch() AS INTEGER) - 86400 * 365,
+        CAST(unixepoch() AS INTEGER) - 86400 * 7,
+        TRUE,
+        'super_admin'
+    ),
+    (
+        'admin_202',
+        'support@example.com',
+        '$2a$12$4B5wCN8LPz4K8Xq5Y6JfC.FmY2W1Zb5XcR8Sd1XvY6G0H1J2K3L4M',
+        'Michael',
+        'Chen',
+        '',
+        '789 Admin Lane, Support Dept, San Francisco, CA 94107',
+        '+14155550124',
+        CAST(unixepoch() AS INTEGER) - 86400 * 180,
+        NULL,
+        TRUE,
+        'support_agent'
+    );
+
+
+
+
+
+
+
+INSERT INTO users (
+    id, email, password_hash, first_name, last_name,
+    shipping_address, billing_address, phone,
+    created_at, updated_at, newsletter_subscribed, sms_notifications
+) VALUES
+    (
+        'user_106',
+        'subscriber1@example.com',
+        '$2a$12$3R4wDN6MQz7L9Xr8Y7KgF.HoX3V2Zc6XdS0Te5YwY8I4J5K6L7M8N',
+        'Emma',
+        'Wilson',
+        '234 Elm St, Boston, MA 02108',
+        '234 Elm St, Boston, MA 02108',
+        '+16175551234',
+        CAST(unixepoch() AS INTEGER) - 86400 * 45,
+        CAST(unixepoch() AS INTEGER) - 86400 * 2,
+        TRUE,
+        FALSE
+    ),
+    (
+        'user_107',
+        'sms_user@example.com',
+        '$2a$12$7S8wEN9ORz6L9Xr0Y1KhG.InX4V3Zb7XcR9Td2YvY5H6I7J8K9L0M',
+        'David',
+        'Brown',
+        '567 Pine St, Austin, TX 78701',
+        '567 Pine St, Austin, TX 78701',
+        '+15125551234',
+        CAST(unixepoch() AS INTEGER) - 86400 * 30,
+        NULL,
+        TRUE,
+        TRUE
+    );
+
+
+
+
+
+
+
+
+
+INSERT INTO users (
+    id, email, password_hash, first_name, last_name,
+    shipping_address, billing_address, phone,
+    created_at, updated_at, failed_login_attempts, last_failed_login
+) VALUES
+    (
+        'user_108',
+        'locked_out@example.com',
+        '$2a$12$2P3wQN7LRz5K8Xq9Z0JfD.GmY1W0Yb4XcR7Sd1XvY6G0H1J2K3L4M',
+        'Robert',
+        'Johnson',
+        '890 Oak Dr, Miami, FL 33101',
+        '890 Oak Dr, Miami, FL 33101',
+        '+13055551234',
+        CAST(unixepoch() AS INTEGER) - 86400 * 10,
+        CAST(unixepoch() AS INTEGER) - 3600,
+        5, 
+        CAST(unixepoch() AS INTEGER) - 1800 
+    ),
+    (
+        'user_109',
+        'recent_failure@example.com',
+        '$2a$12$6N7wBP9KRz4J8Xr9Y0JgE.HnX2V1Yb5W5cR8Sd3XvY6G1H2J3K4L5M', 
+        'Lisa',
+        'Wang',
+        '123 Cedar Ln, Denver, CO 80202',
+        '123 Cedar Ln, Denver, CO 80202',
+        '+17205551234',
+        CAST(unixepoch() AS INTEGER) - 86400 * 7,
+        CAST(unixepoch() AS INTEGER) - 600, 
+        2, 
+        CAST(unixepoch() AS INTEGER) - 300 
+    );
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO users (
+    id, email, password_hash, first_name, last_name,
+    shipping_address, billing_address, phone,
+    created_at, updated_at, address_book
+) VALUES
+    (
+        'user_110',
+        'multiship@example.com',
+        '$2a$12$8K9wDM7NRz6L9Xr0Y1JhF.InX3V2Zc6XdS0Te4YwY7I5J6K7L8M9N',
+        'James',
+        'Taylor',
+        'Primary: 345 Maple St, Chicago, IL 60601',
+        'Corporate HQ: 500 Finance Blvd, Chicago, IL 60690',
+        '+13125551234',
+        CAST(unixepoch() AS INTEGER) - 86400 * 20,
+        CAST(unixepoch() AS INTEGER) - 86400,
+        0,
+        '[
+            {
+                "type": "home",
+                "street": "345 Maple St",
+                "city": "Chicago",
+                "state": "IL",
+                "zip": "60601",
+                "country": "USA",
+                "is_default": true
+            },
+            {
+                "type": "work",
+                "street": "500 Finance Blvd",
+                "city": "Chicago",
+                "state": "IL",
+                "zip": "60690",
+                "country": "USA"
+            }
+        ]'
+    );
+
+
+
+
+
+
+ALTER TABLE users ADD COLUMN is_admin BOOLEAN DEFAULT FALSE;
+ALTER TABLE users ADD COLUMN admin_role TEXT;
+ALTER TABLE users ADD COLUMN newsletter_subscribed BOOLEAN DEFAULT FALSE;
+ALTER TABLE users ADD COLUMN sms_notifications BOOLEAN DEFAULT FALSE;
+ALTER TABLE users ADD COLUMN failed_login_attempts INTEGER DEFAULT 0;
+ALTER TABLE users ADD COLUMN last_failed_login INTEGER;
+ALTER TABLE users ADD COLUMN address_book TEXT;
+
+
+
+
+export default {
+  async fetch(request, env) {
+    const db = env.DB;
+    
+    try {
+      await db.transaction(async (tx) => {
+        // Create temporary table with new schema
+        await tx.prepare(`
+          CREATE TABLE users_new (
+            id TEXT PRIMARY KEY,
+            email TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            first_name TEXT,
+            last_name TEXT,
+            shipping_address TEXT,
+            billing_address TEXT,
+            phone TEXT,
+            created_at INTEGER,
+            updated_at INTEGER,
+            is_admin BOOLEAN DEFAULT FALSE,
+            admin_role TEXT,
+            newsletter_subscribed BOOLEAN DEFAULT FALSE,
+            sms_notifications BOOLEAN DEFAULT FALSE,
+            failed_login_attempts INTEGER DEFAULT 0,
+            last_failed_login INTEGER,
+            address_book TEXT
+          )
+        `).run();
+
+        // Copy data from old table
+        await tx.prepare(`
+          INSERT INTO users_new (
+            id, email, password_hash, first_name, last_name,
+            shipping_address, billing_address, phone,
+            created_at, updated_at
+          )
+          SELECT 
+            id, email, password_hash, first_name, last_name,
+            shipping_address, billing_address, phone,
+            created_at, updated_at
+          FROM users
+        `).run();
+
+        // Drop old table and rename new one
+        await tx.prepare(`DROP TABLE users`).run();
+        await tx.prepare(`ALTER TABLE users_new RENAME TO users`).run();
+      });
+
+      return new Response('Users table migrated successfully');
+    } catch (e) {
+      return new Response(`Migration failed: ${e.message}`, { status: 500 });
+    }
+  }
+}

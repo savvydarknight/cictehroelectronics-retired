@@ -1,0 +1,392 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+  /* COLORS */
+
+  --bg-main: #4fa7ff;
+  --bg-light: #87ceeb;
+  --link-color: #005bbb;
+  --link-hover: #2f81cf;
+  --button-border: #848d97;
+  --border-color: #e9e9e9;
+
+  --text-headings: #212121;
+  --text-headings-minor: #cccccc;
+  --text-color: #959da5;
+  --text-hover: #0095ff;
+  --text-hover-1: #e1e1e1;
+
+  --gradient-1: linear-gradient(90deg, #4fa7ff, #ffffff);
+  --gradient-2: linear-gradient(90deg, #34a8ff, #2ac6ff, #0ea5ea);
+  --gradient-3: linear-gradient(0deg, #000d1a, transparent);
+  --gradient-4: linear-gradient(90deg, #03a9f4, #87ceeb);
+  --gradient-5: linear-gradient(90deg, #87ceeb, #ffffff 51%);
+
+  --fontSize1: 12px;
+  --fontSize2: 13px;
+  --fontSize3: 14px;
+  --fontSize4: 15px;
+  --fontSize5: 16px;
+  --fontSize6: 17px;
+  --fontSize7: 18px;
+  --fontSize8: 19px;
+  --fontSize9: 20px;
+
+  --fontSizeA: 21px;
+  --fontSizeB: 22px;
+  --fontSizeC: 23px;
+  --fontSizeD: 24px;
+  --fontSizeE: 25px;
+  --fontSizeF: 26px;
+  --fontSizeG: 27px;
+  --fontSizeH: 28px;
+  --fontSizeI: 29px;
+  --fontSizeJ: 30px;
+  --fontSizeK: 31px;
+  --fontSizeL: 32px;
+  --fontSizeM: 33px;
+  --fontSizeN: 34px;
+  --fontSizeO: 35px;
+  --fontSizeP: 36px;
+  --fontSizeQ: 37px;
+  --fontSizeR: 38px;
+  --fontSizeS: 39px;
+  --fontSizeT: 40px;
+
+  --outline-1: 1px solid #cccccc;
+  --outline-2: 2px solid #4fa7ff;
+  --outline-2a: 1px solid #4fa7ff;
+  --outline-3: 3px solid #dddddd;
+  --outline-4: 1px dotted #cccccc;
+  --outline-5: 1px dashed #cccccc;
+
+  /* scrollbar */
+  --scrollbarWidth: 5px;
+  --scrollbarTrackBorderRadius: 3px;
+  --scrollbarThumbBorderRadius: 3px;
+  --scrollbarTrack: transparent;
+  --scrollbarThumb: #999;
+  --scrollbarThumbHover: #666;
+
+  /* outline */
+  --outlineDDD: 1px solid #ddd;
+
+  /* Hover */
+  --hover1: #f0f0f0;
+
+  /* Active */
+  --active1: #eee;
+
+  --white: #ffffff;
+  --black: #202124;
+  --black1: #333;
+  --black444: #444444;
+  --green: #008000;
+
+  /* TYPOGRAPHY */
+
+  --poppins-sans-font: "Poppins", sans-serif;
+
+  --fontSize1a: 10.25px;
+  --fontSize1b: 10.5px;
+  --fontSize1c: 10.75px;
+  --fontSize2a: 11.25px;
+  --fontSize2b: 11.5px;
+  --fontSize2c: 11.75px;
+  --fontSize3a: 12.25px;
+  --fontSize3b: 12.5px;
+  --fontSize3c: 12.75px;
+  --fontSize4a: 13.25px;
+  --fontSize4b: 13.5px;
+  --fontSize4c: 13.75px;
+  --fontSize5a: 14.25px;
+  --fontSize5b: 14.5px;
+  --fontSize5c: 14.75px;
+  --fontSize6a: 15.25px;
+  --fontSize6b: 15.5px;
+  --fontSize6c: 15.75px;
+  --fontSize7a: 16.25px;
+  --fontSize7b: 16.5px;
+  --fontSize7c: 16.75px;
+  --fontSize8a: 17.25px;
+  --fontSize8b: 17.5px;
+  --fontSize8c: 17.75px;
+  --fontSize9a: 18.25px;
+  --fontSize9b: 18.5px;
+  --fontSize9c: 18.75px;
+
+  --fontSize1: 10px;
+  --fontSize2: 11px;
+  --fontSize3: 12px;
+  --fontSize4: 13px;
+  --fontSize5: 14px;
+  --fontSize6: 15px;
+  --fontSize7: 16px;
+  --fontSize8: 17px;
+  --fontSize9: 18px;
+
+  --fontSizeA: 19px;
+  --fontSizeC: 20px;
+  --fontSizeD: 21px;
+  --fontSizeE: 22px;
+  --fontSizeF: 23px;
+  --fontSizeG: 24px;
+  --fontSizeH: 25px;
+  --fontSizeI: 26px;
+  --fontSizeJ: 27px;
+  --fontSizeK: 28px;
+  --fontSizeL: 29px;
+  --fontSizeM: 30px;
+  --fontSizeN: 31px;
+  --fontSizeO: 32px;
+  --fontSizeP: 33px;
+  --fontSizeQ: 34px;
+  --fontSizeR: 35px;
+  --fontSizeS: 36px;
+  --fontSizeT: 37px;
+  --fontSizeU: 38px;
+  --fontSizeV: 39px;
+  --fontSizeW: 40px;
+  --fontSizeX: 41px;
+  --fontSizeY: 42px;
+  --fontSizeZ: 43px;
+
+  --fontSize-1: 2rem;
+  --fontSize-1b: 1.95rem;
+  --fontSize-2: 1.45rem;
+  --fontSize-2a: 1.25rem;
+  --fontSize-3: 1.1rem;
+  --fontSize-4: 1.09rem;
+  --fontSize-5: 1.05rem;
+  --fontSize-6: 1rem;
+  --fontSize-7: 0.925rem;
+  --fontSize-7b: 0.96rem;
+  --fontSize-8a: 0.875rem;
+  --fontSize-8: 0.83rem;
+  --fontSize-8b: 0.75rem;
+  --fontSize-9a: 0.77rem;
+  --fontSize-9: 0.58rem;
+
+  --weight-medium: 500;
+  --weight-semiBold: 600;
+  --weight-bold: 700;
+  --weight-extraBold: 800;
+
+  /* BOX SHADOW */
+
+  --shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.12),
+    0 30px 60px -30px rgba(0, 0, 0, 0.15);
+  --box-shadow-a: 0px 4px 19px -8px rgba(0, 0, 0, 0.5);
+  --shadow-1: 0 8px 20px 0 hsla(0, 0%, 0%, 0.05);
+  --shadow-2: 0px 3px 20px hsla(180, 90%, 43%, 0.2);
+  --shadow-2a: 0px 6px 20px hsla(0, 0%, 0%, 0.2);
+
+  /*  TRANSITION */
+  --cubic-in: cubic-bezier(0.51, 0.03, 0.64, 0.28);
+  --cubic-out: cubic-bezier(0.05, 0.83, 0.52, 0.97);
+}
+
+/* Reset and Basic Styles */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  font-family: var(--poppins-sans-font);
+  box-sizing: border-box;
+  letter-spacing: -0.5%;
+  scroll-behavior: smooth;
+}
+
+a,
+img,
+span,
+input,
+button,
+ion-icon {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Animations */
+@keyframes animOne {
+  from {
+    opacity: 0;
+    transform: scaleY(0.5) translate(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1) translate(1);
+  }
+}
+
+@keyframes animTwo {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes animTwoTranslate {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sPin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ------------------------------------------------------- */
+
+.image__galley ol img {
+  object-fit: cover;
+  object-position: center;
+  max-width: 200px;
+}
+
+.added_to_cart_toast {
+  position: fixed;
+  top: 45px;
+  right: 45%;
+  background-color: hsla(0, 0%, 0%, 0.75);
+  color: #fff;
+  padding: 10px 20px;
+  opacity: 0;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transform: translateY(-50px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 2000;
+}
+
+.added_to_cart_toast.added_to_cart_show {
+  opacity: 1;
+  transform: translateY(-20px);
+}
+
+.added_to_cart_toast.added_to_cart_hidden {
+  display: none;
+}
+
+.cart-item-check {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .added_to_cart_toast {
+    top: 15px;
+    right: 24.5%;
+  }
+  .GKUDFA {
+    display: none !important;
+  }
+}
+
+/* BUTTON STYLING */
+.GKUDFA {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%) scale(1.15);
+  background-color: #fff;
+  color: #202124;
+  width: 37.5px;
+  height: 50px;
+  border: none;
+  border-radius: 8%;
+  font-size: 20.5px;
+  font-weight: 600;
+  font-family: monospace;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  transition: background-color 0.25s ease, opacity 0.5s ease,
+    visibility 0.2s ease;
+}
+/* .slider-container:hover .slider-bt {
+  background-color: rgba(0, 0, 0, 0.6);
+} */
+
+.GKUDFA:hover {
+  background-color: #fff;
+}
+.GKUDFA:active,
+.GKUDFA:focus {
+  border: 1px solid var(--green);
+}
+
+.GKUDFA[disabled] {
+  opacity: 0.35 !important;
+  cursor: default;
+}
+.GKUDFA.disabled {
+  opacity: 0.35 !important;
+  cursor: default;
+}
+
+.GkUPrev {
+  left: 2.5px;
+  box-shadow: 1px 0.1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.GkuNext {
+  right: 2.5px;
+  box-shadow: -1px -0.1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.slider,
+.Nxp,
+.category-two-cover,
+.explore-all-cover,
+.footer-bottom-wrapper,
+.header,
+.shopOnPopularCategoriesWrapper,
+.whatsNewWrapper,
+.cat-block-wrapper {
+  max-width: 1400px;
+}
+
+.bXshadow {
+  border-radius: 4px;
+  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <link
+            rel="shortcut icon"
+            href="/images/markdown-images/favicon.svg"
+            type="image" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>All Products | Cictehro.com</title>
+        <script src="/src/components/pages/script/lazyloading.js"
+            defer></script>
+        <link
+            rel="stylesheet"
+            href="/images/products/Smartphones/Samsung Galaxy/Galaxy A55 5G/samsung-galaxy-a55.css" />
+        <script src="/src/components/pages/index/mainJs.js"></script>
+        <link rel="stylesheet"
+            href="/src/components/pages/main/all-styles.css" />
+        <link rel="stylesheet" href="/src/components/pages/main/style.css" />
+        <link rel="stylesheet"
+            href="/src/components/pages/main/dark-theme.css" />
+        <link rel="stylesheet"
+            href="/src/components/pages/main/productsLayout.css" />
+    </head>
+
+    <body>
+        <header class="header_" id="header" data-header header></header>
+        <div class="side__cart" id="side__cart" aria-hidden="true"></div>
+        <section class="side__menu" id="side__menu"
+            aria-hidden="true"></section>
+        <div class="search" id="search" aria-hidden="true"></div>
+
+        <section class="all_products__container">
+            <div class="bread__crumbs">
+                <ul class="bread__crumbs__cover">
+                    <li class="bread__crumbs__item__holder">
+                        <a href="/index.html">Home</a>
+                    </li>
+                    <span>/</span>
+                    <li class="bread__crumbs__item__holder">
+                        <p>All products</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="aCPevDD">
+                <div class="gpUNNm">
+                    <div class="explore-all" id="product-grid"
+                        style="display: block">
+                        <div>
+
+                            <div class="explore-all-cover">
+
+                            </div>
+                            <div class="explore-all-view-more">
+                                <span><button>View More</button></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer" id="footer"></footer>
+        <button
+            id="backTopBtn"
+            class="back-top-btn"
+            aria-label="Back to top"></button>
+
+        <div id="added_to_cart_toast"
+            class="added_to_cart_toast added_to_cart_hidden">
+        </div>
+        <!-- ============================================================ -->
+
+        <script type="text/javascript" defer>
+
+
+const API_URL = 'http://localhost:3250/products'; // Your backend API endpoint
+
+// Fetch products from the database
+async function fetchProducts() {
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) {
+            throw new Error('Failed to fetch products');
+        }
+        const products = await response.json();
+        renderProducts(products);
+    } catch (error) {
+        console.error('Error fetching products:', error);
+    }
+}
+
+// Dynamically render products in the DOM
+function renderProducts(products) {
+    const exploreAllCover = document.querySelector('.explore-all-cover');
+
+    // Clear existing content
+    exploreAllCover.innerHTML = '';
+
+    // Loop through the products and create the HTML structure
+    products.forEach(product => {
+        const productHTML = `
+            <div class="item-explore">
+                <a href="/products/${product.manufacturer.toLowerCase()}/${product.product_name.toLowerCase().replace(/ /g, '_')}.html">
+                    <div class="image-container">
+                        <div class="placeholder-space"></div>
+                        <img 
+                            data-src="${product.image || '/images/placeholder.png'}"
+                            alt="${product.product_name}" 
+                            class="lazy-image" />
+                    </div>
+                </a>
+                <div class="i_e_art">
+                    <ul>
+                        <a href="/products/${product.manufacturer.toLowerCase()}/${product.product_name.toLowerCase().replace(/ /g, '_')}.html">
+                            ${product.product_name || 'No Name'}
+                        </a>
+                    </ul>
+                    <ul>
+                        <a href="#">${product.manufacturer || 'No Manufacturer'}</a>
+                    </ul>
+                    <ul class="price">
+                        Ksh ${product.price ? product.price.toLocaleString() : 'N/A'}
+                    </ul>
+                    <ul class="button">
+                        <button class="buy-now-button">Buy Now</button>
+                        <button 
+                            data-src="/products/${product.manufacturer.toLowerCase()}/${product.product_name.toLowerCase().replace(/ /g, '_')}.html" 
+                            class="add-to-cart-button">
+                            Add To Cart
+                        </button>
+                    </ul>
+                </div>
+            </div>
+        `;
+
+        // Append the product to the container
+        exploreAllCover.insertAdjacentHTML('beforeend', productHTML);
+    });
+
+    // Initialize lazy loading for images
+    initializeLazyLoading();
+
+    // Add event listeners to buttons
+    addButtonEventListeners();
+}
+
+// Initialize lazy loading for images
+function initializeLazyLoading() {
+    const lazyImages = document.querySelectorAll('.lazy-image');
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove('lazy-image');
+                observer.unobserve(img);
+            }
+        });
+    });
+
+    lazyImages.forEach(img => observer.observe(img));
+}
+
+// Add event listeners to buttons
+function addButtonEventListeners() {
+    const buyNowButtons = document.querySelectorAll('.buy-now-button');
+    const addToCartButtons = document.querySelectorAll('.add-to-cart-button');
+
+    buyNowButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            alert('Buy Now clicked!');
+            // Add your "Buy Now" logic here
+        });
+    });
+
+    addToCartButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const productUrl = button.dataset.src;
+            alert(`Added to cart: ${productUrl}`);
+            // Add your "Add To Cart" logic here
+        });
+    });
+}
+
+// Initialize the script
+fetchProducts();
+        </script>
+
+        <script src="/src/components/pages/script/mega-menu-dropdown.js"
+            defer></script>
+        <script
+            src="/src/components/pages/script/cartFunctionality.js"
+            defer></script>
+        <script src="/src/components/pages/index/addToCart.js" defer></script>
+        <script src="/src/components/pages/script/autocomplete.js"
+            defer></script>
+        <script src="/src/components/pages/script/sticky-header.js"
+            defer></script>
+        <script src="/src/components/pages/script/sign-in.js" defer></script>
+        <script src="/src/components/pages/script/search__main.js"
+            defer></script>
+        <script
+            src="/src/components/pages/script/nav-item__user-circle.js"
+            defer></script>
+        <script
+            src="/src/components/pages/script/side__menu__close.js"
+            defer></script>
+        <script
+            src="/src/components/pages/script/side__cart__show.js"
+            defer></script>
+        <!-- ================================================================= -->
+    </body>
+</html>

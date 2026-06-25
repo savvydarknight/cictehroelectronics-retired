@@ -1,0 +1,37 @@
+.bread__crumbs {
+  max-width: 1400px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: auto;
+  background: none;
+  overflow: hidden;
+}
+.bread__crumbs__cover {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  color: #555;
+}
+.bread__crumbs__cover span {
+  font-size: var(--fontSize-8a);
+}
+.bread__crumbs__item__holder a {
+  font-size: var(--fontSize-8a);
+  font-weight: 500;
+  text-wrap: nowrap;
+}
+.bread__crumbs__item__holder p {
+  font-size: var(--fontSize-7);
+  font-weight: 500;
+  text-wrap: nowrap;
+}
+.bread__crumbs__item__holder a:hover {
+  text-decoration: underline;
+}
+
+body.dark-mode .bread__crumbs__cover {
+  color: #ddd;
+}

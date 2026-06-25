@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="shortcut icon"
+      href="/images/markdown-images/favicon.svg"
+      type="image"
+    />
+    <title>Cictehro Electronics | Sign In</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/src/components/pages/main/sign-in.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="/src/components/pages/main/all-styles.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="src/components/pages/main/style.css"
+    />
+  </head>
+
+  <body>
+    <header data-header>
+      <div class="header">
+        <a href="https://cictehro.netlify.app" class="logo"
+          ><img
+            src="/images/markdown-images/cictehroai.svg"
+            alt=""
+            width="100px"
+        /></a>
+        <div class="header-wrapper"></div>
+      </div>
+    </header>
+    <div class="login-wrapper">
+      <div class="my-form_wrapper">
+        <div class="login-welcome-row">
+          <h2>Welcome back &#x1F44F;</h2>
+          <p>Please enter your details!</p>
+        </div>
+        <form class="my-form">
+          <div class="socials-row">
+            <a href="#">
+              <img
+                src="/src/components/assets/sign-in/google.png"
+                alt="Google"
+              />
+              Log in with Google
+            </a>
+          </div>
+          <div class="divider">
+            <div class="divider-line"></div>
+            Or
+            <div class="divider-line"></div>
+          </div>
+          <div class="text-field">
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="on"
+              placeholder="Your Email"
+              required
+            />
+            <div class="error-message">Email in incorrect format!</div>
+          </div>
+          <div class="text-field">
+            <label for="password">Password:</label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              placeholder="Your Password"
+              title="Minimum 6 characters at 
+                                    least 1 Alphabet and 1 Number"
+              pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$"
+              required
+              class="input__field"
+            />
+            <img
+              alt="Password Icon"
+              title="click to toggle text"
+              src="/src/components/assets/sign-in/eye.svg"
+              class="input__icon"
+            />
+          </div>
+          <input type="submit" class="my-form__button" value="Log in" />
+          <div class="my-form__actions">
+            <div class="my-form__row">
+              <span>Forgot password?</span>
+              <a href="#"> Reset Password </a>
+            </div>
+            <div class="my-form__signup">
+              <p>New Customer?</p>
+              <a href="sign-up.html"> Create Account </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="footer"></div>
+    <!--     <script>
+      async function importAndModifyFooter() {
+        const response = await fetch("index.html");
+        const html = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const footer = doc.querySelector("footer");
+        document.getElementById("footer").innerHTML = footer.innerHTML;
+
+        // Modify the imported HTML
+        const section = document.getElementById("footer");
+        const footerWrapper = section.querySelector(".footer-wrapper");
+        if (footerWrapper) {
+          footerWrapper.innerHTML = "";
+          footerWrapper.style.display = "none";
+        }
+      }
+      importAndModifyFooter();
+    </script> -->
+
+    <!-- Start of LiveChat (www.livechat.com) code -->
+    <script>
+      window.__lc = window.__lc || {};
+      window.__lc.license = 18689175;
+      window.__lc.integration_name = "manual_onboarding";
+      window.__lc.product_name = "livechat";
+      (function (n, t, c) {
+        function i(n) {
+          return e._h ? e._h.apply(null, n) : e._q.push(n);
+        }
+        var e = {
+          _q: [],
+          _h: null,
+          _v: "2.0",
+          on: function () {
+            i(["on", c.call(arguments)]);
+          },
+          once: function () {
+            i(["once", c.call(arguments)]);
+          },
+          off: function () {
+            i(["off", c.call(arguments)]);
+          },
+          get: function () {
+            if (!e._h)
+              throw new Error(
+                "[LiveChatWidget] You can't use getters before load."
+              );
+            return i(["get", c.call(arguments)]);
+          },
+          call: function () {
+            i(["call", c.call(arguments)]);
+          },
+          init: function () {
+            var n = t.createElement("script");
+            (n.async = !0),
+              (n.type = "text/javascript"),
+              (n.src = "https://cdn.livechatinc.com/tracking.js"),
+              t.head.appendChild(n);
+          },
+        };
+        !n.__lc.asyncInit && e.init(),
+          (n.LiveChatWidget = n.LiveChatWidget || e);
+      })(window, document, [].slice);
+    </script>
+    <noscript
+      ><a href="https://www.livechat.com/chat-with/18689175/" rel="nofollow"
+        >Chat with us</a
+      >, powered by
+      <a
+        href="https://www.livechat.com/?welcome"
+        rel="noopener nofollow"
+        target="_blank"
+        >LiveChat</a
+      ></noscript
+    >
+    <!-- End of LiveChat code -->
+    <script>
+      const input = document.querySelector(".input__field");
+      const inputIcon = document.querySelector(".input__icon");
+
+      inputIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        inputIcon.setAttribute(
+          "src",
+          input.getAttribute("type") === "password"
+            ? "/src/components/assets/sign-in/eye-off.svg"
+            : "/src/components/assets/sign-in/eye.svg"
+        );
+
+        input.setAttribute(
+          "type",
+          input.getAttribute("type") === "password" ? "text" : "password"
+        );
+      });
+    </script>
+    <script src="src/components/pages/script/sticky-header.js"></script>
+  </body>
+</html>

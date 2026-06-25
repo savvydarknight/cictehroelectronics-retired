@@ -1,0 +1,703 @@
+:root {
+  --dark-bg: #121212;
+  --dark-bg-2: #1e1e1e;
+  --dark-bg-light: #282828;
+  --text-white: #ffffff;
+  --text-white-hover: rgba(255, 255, 255, 0.684);
+  --text-white-hover-2: rgba(255, 255, 255, 0.1);
+  --outline_: 1px dotted #d1d1d1;
+  --border_: 1px solid #202020;
+  --box-shadow_: 0px 3px 15px rgba(255, 255, 255, 0.05);
+}
+/* Theme Toggle Styling */
+
+.theme-toggle {
+  position: relative;
+  display: none;
+}
+
+.theme-toggle {
+  padding: 10px;
+  transition: background 0.3s ease;
+}
+
+.theme-toggle:hover {
+  cursor: pointer;
+  background: #e5e5e5;
+}
+
+.theme-toggle h5 {
+  font-size: var(--fontSize-7);
+  font-weight: 400;
+}
+
+#theme-dropdown {
+  position: absolute;
+  bottom: 3rem;
+  background: #f2f2f2;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 15px 7.5px;
+  outline: 1px solid #ddd;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.25);
+  display: none;
+}
+
+.theme-dropdown-show {
+  display: block !important;
+  opacity: 1;
+}
+
+.theme-option {
+  padding: 12.5px;
+  border-radius: 10px;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: var(--fontSize-7);
+  transition: background 0.2s ease;
+}
+
+.theme-option:hover {
+  background: #e5e5e5;
+}
+
+.theme-option .tickDm {
+  opacity: 0;
+  color: #ccc;
+  font-size: 14px;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.theme-option.active .tickDm {
+  opacity: 1;
+  color: #000;
+}
+
+/* dropdown dark mode */
+body.dark-mode .theme-toggle:hover {
+  background: var(--dark-bg-2);
+}
+
+body.dark-mode #theme-dropdown {
+  background: var(--dark-bg-2);
+  outline: 1px solid #505050;
+}
+
+body.dark-mode .theme-option:hover {
+  background: var(--dark-bg-light);
+}
+
+body.dark-mode .theme-option .tickDm {
+  color: #ccc;
+}
+
+body.dark-mode .theme-option.active .tickDm {
+  color: #000;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background: var(--dark-bg);
+  color: #ffffff;
+}
+
+/*--------HEADER----------*/
+body.dark-mode header {
+  background: var(--dark-bg);
+  border-bottom: 1px solid #333;
+}
+
+/* search svg */
+#search__btn svg {
+  fill: none;
+}
+body.dark-mode #search__btn svg path {
+  stroke: #e1e1e1;
+}
+
+/* cart svg */
+body.dark-mode #cart__svg svg {
+  fill: none;
+}
+
+body.dark-mode #cart__svg svg path {
+  stroke: #fff;
+}
+
+/* user circle svg */
+body.dark-mode .user_circle_svg svg {
+  fill: none;
+}
+
+body.dark-mode .user_circle_svg svg path {
+  fill: #fff;
+}
+
+body.dark-mode #navbar .menu-burger ul svg path {
+  stroke: #fff;
+}
+body.dark-mode .sign-i-options span a {
+  color: var(--text-white);
+}
+body.dark-mode .sign-i-options span p {
+  color: #888;
+}
+body.dark-mode .cart-count {
+  background-color: cornflowerblue;
+  color: white;
+}
+
+/* ============================CART=========================== */
+body.dark-mode .side__cart {
+  background: var(--dark-bg);
+  border-left: 1px solid #444;
+}
+
+.side__cart__show {
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .cart__cover__ {
+  border-top: 1px solid #555;
+}
+
+body.dark-mode .cart__close__cover h5 {
+  color: #ddd;
+}
+
+body.dark-mode .side__cart__close path {
+  stroke: #fff;
+}
+
+body.dark-mode .side__cart__close {
+  outline: none;
+}
+
+body.dark-mode .cart__items__ li {
+  background: var(--dark-bg-light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .c__i__name a {
+  color: #f3f3f3;
+}
+body.dark-mode .c__i__name a:hover {
+  color: #eee;
+}
+
+body.dark-mode .c__i__storage__option p {
+  color: #eee;
+}
+
+body.dark-mode .c__i__price__tag {
+  color: #eee;
+}
+
+body.dark-mode .c__i__quantity input {
+  background: var(--dark-bg);
+  color: #eee;
+  border: 1px solid #ddd;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .c__i__quantity input:hover,
+body.dark-mode .c__i__quantity input:focus {
+  border-color: #888;
+}
+
+body.dark-mode .c__i__color p {
+  color: #eee;
+}
+
+body.dark-mode .cart-item svg:hover {
+  background: var(--text-white-hover-2);
+}
+
+body.dark-mode .cart-item svg path {
+  fill: #ddd;
+}
+
+/* --check-out--- */
+
+body.dark-mode .co__ci__total span:first-child {
+  color: #fff;
+}
+
+body.dark-mode .co__ci__total span:nth-child(2) {
+  color: #fff;
+}
+
+body.dark-mode .c0__ci__button button {
+  background: #666;
+  color: white;
+}
+
+body.dark-mode .c0__ci__button button:hover {
+  background: #333;
+}
+
+#toast {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+/* ===================================================== */
+
+body.dark-mode .sign-options {
+  background: var(--dark-bg-2);
+  border: 1px solid #444;
+}
+
+body.dark-mode .sign-options span a {
+  color: #eee;
+}
+
+body.dark-mode .sign-in {
+  background: #333;
+}
+body.dark-mode .sign-in:hover {
+  background: #3333339f;
+}
+
+body.dark-mode .sign-in svg {
+  fill: none;
+}
+
+body.dark-mode .sign-in svg path {
+  stroke: #eee;
+}
+
+body.dark-mode .sign-up-inner svg {
+  fill: none;
+}
+body.dark-mode .sign-up-inner svg path {
+  stroke: #eee;
+  fill: none;
+}
+
+body.dark-mode .sign-up-inner {
+  background: #4fa7ff;
+}
+body.dark-mode .sign-up-inner:hover {
+  background: #438bd3;
+}
+body.dark-mode .sign-up p {
+  color: #ddd;
+}
+/* -========================================================- */
+
+/*  SEARCH BUTTON  */
+
+/* Search Overlay */
+body.dark-mode .search__form__container {
+  background-color: var(--dark-bg);
+}
+
+/* Search Form */
+body.dark-mode .search-form {
+  border: 1px solid #666;
+  background-color: var(--dark-bg-2);
+}
+
+body.dark-mode .search-form:focus-within {
+  border-color: #007bff;
+}
+/* search svg */
+
+body.dark-mode .search-btn path {
+  stroke: #999;
+}
+
+/* Search Input */
+body.dark-mode .search-input {
+  color: #ddd;
+}
+
+body.dark-mode .search-input::placeholder {
+  color: #999;
+}
+
+/* -------------------------- MEGA MENU HEADER SELECTIONS & DROP DOWNS ------------------------------- */
+
+body.dark-mode .categories-xxl-a {
+  color: #eee;
+}
+body.dark-mode .categories-xxl:hover .categories-xxl-a {
+  background: #303030;
+  color: #fff;
+}
+body.dark-mode .mega-menu {
+  background: transparent;
+}
+
+body.dark-mode .content {
+  background: var(--dark-bg);
+  box-shadow: var(--box-shadow-a);
+  outline: 1px solid #333;
+}
+
+body.dark-mode .mega-menu-header a {
+  color: #f5f5f5;
+}
+
+body.dark-mode .mega-menu-link a {
+  color: #ddd;
+}
+body.dark-mode .mega-menu-link a:hover {
+  color: #fff;
+}
+body.dark-mode .mega-menu-link .explore_all:hover {
+  text-decoration: none;
+}
+/* Full-screen overlay for body blur and dim */
+body.dark-mode .body-overlay {
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: var(--box-shadow_);
+}
+
+/* ==============================================BODY====================================================== */
+body.dark-mode .main7-f-W-f-dfeeg-egge-Sbody-d0z-Mcover {
+  background: rgba(100, 148, 237, 0.01);
+}
+/* ----------------------------------- MAIN SLIDER HEADER --------------------------------------*/
+body.dark-mode .slider-span {
+  background: none;
+}
+
+body.dark-mode .slider .buttons button {
+  background-color: rgba(0, 0, 0, 0.0125);
+}
+body.dark-mode .slider .buttons button:hover {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+body.dark-mode .slider .buttons button svg {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+body.dark-mode .slider .buttons button:hover svg {
+  fill: #f5f5f5;
+}
+body.dark-mode .slider .dots {
+  color: #ffffffc6;
+}
+
+body.dark-mode .slider .dots li {
+  background-color: #666;
+}
+
+/* Active dot with progress fill using the :before pseudo-element */
+body.dark-mode .slider .dots li.active:before {
+  background-color: #fff;
+}
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* 
+  /* --------------WHAT'S NEW-------------- */
+body.dark-mode .whats-new h3,
+body.dark-mode .shop-on-popular-categories h3,
+body.dark-mode .explore-all h3 {
+  border-bottom: 1px solid transparent;
+}
+
+body.dark-mode .item-whats-new {
+  background: hsl(0, 0%, 12.5%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .item-whats-new:hover {
+  box-shadow: var(--shadow_);
+}
+
+/* lazy loading */
+body.dark-mode .item-whats-new-img-container {
+  background: none;
+}
+
+body.dark-mode .slider-image-container,
+body.dark-mode .shop-on-popular-categories-img-container {
+  background: none;
+}
+
+body.dark-mode .item-explore .image-container {
+  background: none;
+}
+
+body.dark-mode .item-explore .placeholder-space {
+  background-color: hsl(0, 0%, 15%);
+}
+/* end of lazy loading */
+
+/* Product name */
+body.dark-mode .product-new-name a {
+  color: #f5f5f5;
+}
+
+body.dark-mode .product-new-name a:hover {
+  color: cornflowerblue;
+}
+
+body.dark-mode .item-whats-new article li:nth-child(2) a {
+  color: #bbb;
+}
+
+body.dark-mode .item-whats-new article li:nth-child(2) a:hover {
+  color: #ccc;
+}
+
+/* "Starts from" and price styling */
+body.dark-mode .item-whats-new article li:nth-child(3) p,
+body.dark-mode .item-whats-new article li:nth-child(4) p {
+  color: #bbb;
+}
+
+body.dark-mode .item-whats-new article li:nth-child(4) p {
+  color: #dd2831;
+}
+
+/* Pre-Order/Order Now Button */
+body.dark-mode .item-whats-new aside {
+  background: hsl(219, 50%, 60%);
+  opacity: 0.8;
+}
+body.dark-mode .item-whats-new aside:hover {
+  opacity: 0.95;
+}
+
+/* Buy Now button styling */
+body.dark-mode .item-whats-new aside a {
+  color: #f0f0f0;
+}
+
+body.dark-mode .item-whats-new aside a:hover {
+  color: #f0f0f0;
+}
+
+/* ----------------------------------------- */
+/* -----------------SHOP ON POPULAR CATEGORIES-------------- */
+body.dark-mode .shop-on-popular-categories-cover ul li {
+  background: var(--dark-bg-2);
+}
+body.dark-mode .shop-on-popular-categories-cover ul li:hover {
+  box-shadow: var(--box-shadow-a);
+}
+body.dark-mode .popular-categories-item p {
+  color: #eee;
+}
+body.dark-mode .popular-categories-item:hover p {
+  color: cornflowerblue;
+}
+/* --------------------------------------------------------- */
+/* -------------------EXPLORE ALL------------------ */
+
+body.dark-mode .explore-all {
+  background: var(--dark-bg);
+}
+
+body.dark-mode .item-explore {
+  background: hsl(0, 0%, 12.5%);
+}
+body.dark-mode .item-explore:hover {
+  box-shadow: var(--box-shadow_);
+}
+/* lazy loading */
+
+/* Placeholder to reserve space */
+body.dark-mode .placeholder-space {
+  background-color: var(--dark-bg-2);
+}
+
+/* Image styling */
+
+body.dark-mode .i_e_art ul:first-child {
+  color: #fff;
+}
+body.dark-mode .i_e_art ul:first-child:hover {
+  color: var(--link-hover);
+}
+body.dark-mode .i_e_art ul:nth-child(2) {
+  color: var(--text-color);
+}
+body.dark-mode .i_e_art ul:nth-child(2):hover {
+  color: var(--link-hover);
+}
+body.dark-mode .i_e_art .price {
+  color: tomato;
+}
+
+body.dark-mode .button button {
+  background: #10adf6e3;
+  color: white;
+}
+body.dark-mode .button button:hover {
+  background: #0fabf4bd;
+}
+body.dark-mode .star-rating ol.dark-mode .star {
+  color: #ff9800;
+  background-color: unset;
+}
+
+body.dark-mode .explore-all-view-more span button {
+  color: white;
+}
+body.dark-mode .explore-all-view-more span button:hover {
+  background: var(--text-white-hover-2);
+}
+body.dark-mode .pagination-btn.dark-mode {
+  color: #161b22e5;
+}
+.pagination-btn:hover.dark-mode {
+  background: var(--gradient-2);
+}
+body.dark-mode .explore-all-view-more.dark-mode span button {
+  color: #202124;
+  background: none;
+}
+body.dark-mode .explore-all-view-more.dark-mode span button:hover {
+  background: #272727;
+}
+/* ------------------------------------------------ */
+
+/* -------------------------------------------FOOTER------------------------------------------- */
+
+body.dark-mode footer {
+  border-top: 1px solid #333;
+  background-color: var(--dark-bg);
+}
+
+body.dark-mode .other-columns ul li a svg {
+  fill: #bbb;
+}
+body.dark-mode .other-columns ul li a svg:hover {
+  fill: #fff;
+}
+body.dark-mode .other-columns section ul li a {
+  color: #bbb;
+}
+
+body.dark-mode .other-columns section ul li a:hover {
+  color: #fff;
+}
+
+body.dark-mode .other-columns section h3 {
+  color: #999;
+}
+
+/*? Footer bottom */
+body.dark-mode .footer-bottom {
+  color: #bbb;
+  border-top: 0.5px solid #333;
+}
+
+/* ------------------------------------------------------------------------------ */
+
+/* Back to Top Button Styling */
+body.dark-mode .back-top-btn {
+  color: #fff;
+  background-color: cornflowerblue;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .back-top-btn:hover {
+  background-color: hsl(219, 59%, 58%);
+}
+
+@media (max-width: 768px) {
+  #theme-dropdown {
+    left: auto;
+    right: -60%;
+  }
+  body.dark-mode .side__cart {
+    border-left: 1px solid transparent;
+  }
+  body.dark-mode .sign__in__options {
+    color: #eee;
+  }
+  body.dark-mode .side__menu {
+    background: var(--dark-bg);
+  }
+  body.dark-mode .side__mini__menu {
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  }
+  body.dark-mode .side__menu__close__container {
+    border-bottom: 1px solid #202020;
+  }
+  body.dark-mode .side__menu__close__container svg path {
+    stroke: #fff;
+  }
+  body.dark-mode .side__menu__close:hover,
+  body.dark-mode .menu-back-btn svg:hover {
+    background: none;
+    transform: none;
+  }
+  body.dark-mode .side__menu__close:active,
+  body.dark-mode .menu-back-btn svg:active {
+    background: var(--dark-bg);
+  }
+  body.dark-mode .menu-back-btn svg {
+    fill: #fff;
+  }
+  body.dark-mode .menu-title-text {
+    color: #eee;
+  }
+  body.dark-mode .side__menu__details {
+    border-top: 1px solid #444;
+  }
+  body.dark-mode .side__menu__details div {
+    border-bottom: 1px solid #333;
+    color: #eee;
+  }
+  body.dark-mode .side__menu__details div:hover,
+  body.dark-mode .sign__in__options:hover {
+    background: #555;
+  }
+  body.dark-mode .side__menu__details div span svg {
+    fill: #ddd;
+  }
+  body.dark-mode .side__menu__details div article {
+    background: var(--dark-bg);
+  }
+  body.dark-mode .side__menu__details div article ol {
+    border-bottom: 1px solid #333;
+  }
+  body.dark-mode .side__menu__details div article ol:hover {
+    background: var(--dark-bg-2);
+  }
+
+  /* Initial collapsed state */
+  body.dark-mode .article-for-inner ol aside {
+    background: none !important;
+  }
+
+  /* Expanded state */
+  body.dark-mode .article-for-inner ol span.active + aside {
+    background: var(--dark-bg);
+  }
+
+  body.dark-mode .article-for-inner ol aside li {
+    border-inline: 1px solid #222;
+    border-top: 1px solid #222;
+  }
+
+  body.dark-mode .article-for-inner ol aside li:hover {
+    background: #555;
+  }
+
+  body.dark-mode .article-for-inner ol aside li:first-child {
+    border-top: 1px solid #222;
+  }
+  body.dark-mode .article-for-inner ol aside li:last-child {
+    border-bottom: 1px solid #222;
+  }
+
+  /* Overlay to cover the background when the menu is open */
+  body.dark-mode .menu-overlay {
+    background-color: none;
+    -webkit-backdrop-filter: blur(0.25px);
+    backdrop-filter: blur(0.25px);
+  }
+  /* Active overlay when menu is open */
+}
